@@ -1,5 +1,6 @@
 
 import random
+from pathlib import Path
 import pandas as pd
 from datetime import datetime, timedelta
 
@@ -80,6 +81,7 @@ for i in range(80):
     })
 
 df = pd.DataFrame(rows)
-df.to_excel("jobs_raw.xlsx", index=False)
+with Path("jobs_raw.xlsx").open("xb") as output:
+    df.to_excel(output, engine="openpyxl", index=False)
 print(" Created jobs_raw.xlsx with", len(df), "job postings.")
 print("   Open the file to see the data, then run: python clean_jobs.py")
